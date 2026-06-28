@@ -6,5 +6,7 @@
     - geerlingguy.kibana
   vars:
     kibana_elasticsearch_url: "localhost:9200"
-    kibana_elasticsearch_username: "admin"
-    kibana_elasticsearch_password: "admin"
+    # SECURITY: do not hardcode credentials. Define these in an ansible-vault file
+    # (e.g. group_vars/kibana/vault.yml) and rotate away from the "admin"/"admin" default.
+    kibana_elasticsearch_username: "{{ vault_kibana_elasticsearch_username }}"
+    kibana_elasticsearch_password: "{{ vault_kibana_elasticsearch_password }}"
